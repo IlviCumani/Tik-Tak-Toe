@@ -1,3 +1,195 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
 
-@import "tailwindcss";
+/* Handwriting, self-hosted so the app has no external font dependency. */
+@import '@fontsource/caveat/400.css';
+@import '@fontsource/caveat/600.css';
+@import '@fontsource/caveat/700.css';
+@import '@fontsource/patrick-hand/400.css';
+
+/* Chalk lettering, used only in chalkboard mode. */
+@import '@fontsource/rock-salt/400.css';
+@import '@fontsource/walter-turncoat/400.css';
+
+@import './theme.css';
+
+@layer base {
+  html,
+  body {
+    @apply m-0 min-h-full;
+  }
+
+  html {
+    /* The surface the notebook lies on: a school desk in paper mode, the
+       classroom board in chalkboard mode. Both are held still while the page
+       scrolls over them, and the colour underneath matches the photograph so
+       the first paint never flashes a different surface. */
+    background-color: var(--desk);
+    background-image: url('./app/assets/images/desk.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+  html.dark {
+    background-image: url('./app/assets/images/blackboard.avif');
+  }
+
+  body {
+    @apply relative font-note text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* Paper tooth / chalk dust: a single tiled noise field over the whole page. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: var(--grain-blend);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-hand font-bold text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px dashed var(--ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--highlighter);
+    color: var(--ink);
+  }
+}
+
+/* A sheet of paper torn from the exercise book. */
+@utility sheet {
+  @apply relative bg-paper-raised/95 px-5 py-6 sm:px-8 sm:py-8;
+  border: 1px solid var(--paper-edge);
+  border-radius: 3px 10px 4px 12px / 12px 4px 10px 3px;
+  box-shadow: var(--sheet-shadow);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--spacing-square) var(--spacing-square);
+
+  /* Nobody pins paper to a blackboard: in chalkboard mode the sheet keeps its
+     padding and drops everything that makes it look like a page. */
+  .dark & {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* A whole page of the book rather than a torn-off scrap: the tournament pages
+   all reserve this height so the paper never resizes between them. */
+@utility sheet-full {
+  @apply sm:min-h-236;
+}
+
+/* Red margin rule down the left edge of a sheet. */
+@utility ruled-margin {
+  @apply relative pl-6 sm:pl-9;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1.5rem;
+    bottom: -1.5rem;
+    left: 0.75rem;
+    width: 1.5px;
+    background: var(--margin-line);
+  }
+
+  /* The indent stays so both modes line up; the printed rule does not. */
+  .dark &::before {
+    content: none;
+  }
+}
+
+/* Handwritten label above a field. */
+@utility note-label {
+  @apply font-hand text-xl leading-none font-bold text-ink;
+}
+
+/* Text written on the ruled line of the page. */
+@utility scribble-input {
+  @apply w-full bg-transparent px-1 pt-1 pb-1.5 font-hand text-2xl leading-tight text-ink;
+  border: 0;
+  border-bottom: 2px solid var(--grid-line-strong);
+  border-radius: 0;
+  transition: border-color 180ms ease;
+
+  &::placeholder {
+    color: var(--ink-faint);
+  }
+
+  &:hover:not(:disabled) {
+    border-bottom-color: var(--pencil);
+  }
+
+  &:focus {
+    outline: none;
+    border-bottom-color: var(--mark-x);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+/* Yellow highlighter swipe behind inline text. */
+@utility highlighted {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 12%,
+    var(--highlighter) 12%,
+    var(--highlighter) 88%,
+    transparent 88%
+  );
+  padding-inline: 0.15em;
+}
+
+/* Chalk marks pick up a soft bloom on the blackboard. */
+@utility chalky {
+  .dark & {
+    filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.35));
+  }
+}
+
+/* Strip of sticky tape, used to pin things to the page. */
+@utility tape {
+  @apply absolute h-6 w-24;
+  background: linear-gradient(
+    120deg,
+    rgb(255 255 255 / 0.16),
+    var(--highlighter) 30%,
+    var(--highlighter) 70%,
+    rgb(255 255 255 / 0.16)
+  );
+  border-left: 1px dashed rgb(0 0 0 / 0.08);
+  border-right: 1px dashed rgb(0 0 0 / 0.08);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}

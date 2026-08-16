@@ -1,0 +1,123 @@
+/*
+ * Notebook theme — design tokens for both modes.
+ *
+ * Light mode  → squared math-notebook paper with coloured-pencil marks.
+ * Dark mode   → classroom chalkboard with coloured chalk marks.
+ *
+ * Every token is declared as a raw custom property on `:root` / `.dark`, then
+ * exposed to Tailwind through `@theme inline` so the utilities resolve the
+ * variable at use-site and follow the active mode without rebuilding classes.
+ */
+
+/* Dark mode is driven by a class on <html>, toggled by ThemeService. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Lettering: pencil on paper, chalk on the board. */
+  --hand-face: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+  --note-face: 'Patrick Hand', 'Comic Sans MS', ui-rounded, cursive;
+
+  /* Surfaces */
+  --paper: #faf6ea;
+  --paper-raised: #fffdf6;
+  --paper-sunken: #f1ebda;
+  --paper-edge: #e2d9c2;
+  --desk: #c1832f;
+
+  /* Ruling */
+  --grid-line: rgb(122 158 190 / 0.32);
+  --grid-line-strong: rgb(122 158 190 / 0.52);
+  --margin-line: rgb(209 122 122 / 0.55);
+
+  /* Graphite */
+  --ink: #33384a;
+  --ink-soft: #5c6478;
+  --ink-faint: #8a91a3;
+  --pencil: #4a5164;
+  --pencil-soft: rgb(74 81 100 / 0.45);
+  --eraser: rgb(250 246 234 / 0.92);
+
+  /* Coloured pencils */
+  --mark-x: #2f5fa8;
+  --mark-o: #b23f33;
+  --highlighter: rgb(244 216 106 / 0.55);
+  --success: #3f7a52;
+  --danger: #a83228;
+
+  /* Depth */
+  --sheet-shadow:
+    0 1px 1px rgb(51 56 74 / 0.06), 0 10px 24px -12px rgb(51 56 74 / 0.28),
+    0 28px 48px -32px rgb(51 56 74 / 0.35);
+  --grain-opacity: 0.5;
+  --grain-blend: multiply;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Lettering: pencil on paper, chalk on the board. */
+  --hand-face: 'Rock Salt', 'Caveat', cursive;
+  --note-face: 'Walter Turncoat', 'Patrick Hand', cursive;
+
+  /* Surfaces */
+  --paper: #1f2e28;
+  --paper-raised: #24352e;
+  --paper-sunken: #1a2722;
+  --paper-edge: #3d5148;
+  --desk: #1b1b1b;
+
+  /* Ruling */
+  --grid-line: rgb(235 240 230 / 0.13);
+  --grid-line-strong: rgb(235 240 230 / 0.22);
+  --margin-line: rgb(242 160 142 / 0.35);
+
+  /* Chalk */
+  --ink: #efede1;
+  --ink-soft: #c3c8bc;
+  --ink-faint: #949c92;
+  --pencil: #dad8c9;
+  --pencil-soft: rgb(218 216 201 / 0.4);
+  --eraser: rgb(31 46 40 / 0.92);
+
+  /* Coloured chalks */
+  --mark-x: #8fc7ee;
+  --mark-o: #f2a08e;
+  --highlighter: rgb(242 226 122 / 0.3);
+  --success: #9bd3a4;
+  --danger: #f09a90;
+
+  /* Depth */
+  --sheet-shadow:
+    0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.7),
+    0 40px 70px -50px rgb(0 0 0 / 0.9);
+  --grain-opacity: 0.35;
+  --grain-blend: soft-light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-paper-edge: var(--paper-edge);
+  --color-desk: var(--desk);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-pencil: var(--pencil);
+  --color-pencil-soft: var(--pencil-soft);
+
+  --color-mark-x: var(--mark-x);
+  --color-mark-o: var(--mark-o);
+  --color-highlighter: var(--highlighter);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-rule: var(--grid-line);
+  --color-rule-strong: var(--grid-line-strong);
+  --color-margin: var(--margin-line);
+
+  --font-hand: var(--hand-face);
+  --font-note: var(--note-face);
+}
