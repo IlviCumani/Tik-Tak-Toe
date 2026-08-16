@@ -39,3 +39,40 @@ export const BEST_OF_FORM = {
 } as const;
 
 export type BestOfForm = TypeOfConst<typeof BEST_OF_FORM>;
+
+export type StartTournamentInput = {
+  readonly player1Name: string;
+  readonly player2Name: string;
+  readonly player1Mark: Mark;
+  readonly bestOf: BestOf;
+  readonly requireSeriesWinner: boolean;
+  readonly gameMode: GameMode;
+  readonly computerDifficulty: ComputerDifficulty;
+};
+
+export const TOURNAMENT_PHASE = {
+  Setup: 'setup',
+  Playing: 'playing',
+  Result: 'result',
+} as const;
+
+export type TournamentPhase = TypeOfConst<typeof TOURNAMENT_PHASE>;
+
+export const ROUND_STATUS = {
+  InProgress: 'inProgress',
+  Finished: 'finished',
+} as const;
+
+export type RoundStatus = TypeOfConst<typeof ROUND_STATUS>;
+
+export type Player = {
+  readonly id: 'player1' | 'player2';
+  readonly name: string;
+  readonly mark: Mark;
+};
+
+export type TournamentScores = {
+  readonly player1Wins: number;
+  readonly player2Wins: number;
+  readonly draws: number;
+};

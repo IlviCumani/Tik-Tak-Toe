@@ -1,0 +1,37 @@
+import { Injectable, inject } from '@angular/core';
+import { Store } from '@ngrx/store';
+
+import type { StartTournamentInput } from '../models/tournament.model';
+import { TournamentPageActions } from './tournament.actions';
+import { tournamentFeature } from './tournament.feature';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class TournamentFacade {
+  private readonly store = inject(Store);
+
+  readonly phase = this.store.selectSignal(tournamentFeature.selectPhase);
+
+  readonly bestOf = this.store.selectSignal(tournamentFeature.selectBestOf);
+
+  readonly requireSeriesWinner = this.store.selectSignal(
+    tournamentFeature.selectRequireSeriesWinner,
+  );
+
+  readonly gameMode = this.store.selectSignal(tournamentFeature.selectGameMode);
+
+  readonly roundStatus = this.store.selectSignal(tournamentFeature.selectRoundStatus);
+
+  readonly computerDifficulty = this.store.selectSignal(tournamentFeature.selectComputerDifficulty);
+
+  readonly currentGame = this.store.selectSignal(tournamentFeature.selectCurrentGame);
+
+  readonly players = this.store.selectSignal(tournamentFeature.selectPlayers);
+
+  readonly scores = this.store.selectSignal(tournamentFeature.selectScores);
+
+  startTournament(input: StartTournamentInput) {
+    this.store.dispatch(TournamentPageActions.startTournament(input));
+  }
+}

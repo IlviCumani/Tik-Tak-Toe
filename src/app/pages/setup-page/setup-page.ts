@@ -9,12 +9,12 @@ import {
   GAME_MODE,
   MARK,
   type Mark,
-  type BestOf,
   type ComputerDifficulty,
   type GameMode,
   BestOfForm,
 } from '../../core/models/tournament.model';
 import { PaperSheet } from '../../shared/paper-sheet/paper-sheet';
+import { TournamentFacade } from '../../core/store/tournament.facade';
 
 type SetupFormModel = {
   player1Name: string;
@@ -35,6 +35,7 @@ type SetupFormModel = {
 })
 export class SetupPage {
   private readonly router = inject(Router);
+  private readonly tournamentFacade = inject(TournamentFacade);
 
   protected readonly marks = MARK;
 
@@ -148,9 +149,23 @@ export class SetupPage {
 
     void submit(this.setupForm, {
       action: async (): Promise<void> => {
-        console.log({
-          setupForm: this.setupForm,
-          setupModel: this.setupModel(),
+        const model = this.setupModel();
+
+        const parsedBestOff = () => {
+          if (model.bestOfSeries === BEST_OF_FORM.One) return BEST_OF.One;
+          if (model.bestOfSeries === BEST_OF_FORM.Three) return BEST_OF.Three;
+          if (model.bestOfSeries === BEST_OF_FORM.Five) return BEST_OF.Five;
+          return BEST_OF.Three;
+        };
+
+        this.tournamentFacade.startTournament({
+          player1Name: model.player1Name,
+          player2Name: model.player2Name,
+          player1Mark: model.player1Mark,
+          bestOf: parsedBestOff(),
+          requireSeriesWinner: model.requireSeriesWinner,
+          gameMode: model.gameMode,
+          computerDifficulty: model.computerDifficulty,
         });
 
         await this.router.navigateByUrl('/game');

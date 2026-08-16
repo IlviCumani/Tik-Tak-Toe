@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { TournamentFacade } from '../../core/store/tournament.facade';
 
 @Component({
   selector: 'app-game-page',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   templateUrl: './game-page.html',
 })
 export class GamePage {
-
+  private readonly tournamentFacade = inject(TournamentFacade);
 }
