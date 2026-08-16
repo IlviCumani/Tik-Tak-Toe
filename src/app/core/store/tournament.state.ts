@@ -1,17 +1,21 @@
 import {
-  BestOf,
-  ComputerDifficulty,
-  GameMode,
-  Player,
-  TournamentPhase,
-  TournamentScores,
+  type BestOf,
+  type ComputerDifficulty,
+  type GameMode,
+  type Player,
+  type TournamentPhase,
+  type TournamentScores,
+  type RoundStatus,
+  type Board,
+  type Mark,
   TOURNAMENT_PHASE,
   BEST_OF,
   GAME_MODE,
   COMPUTER_DIFFICULTY,
   ROUND_STATUS,
-  RoundStatus,
+  MARK,
 } from '../models/tournament.model';
+import { initializeBoard } from '../services/game-engine';
 
 export type TournamentState = {
   readonly phase: TournamentPhase;
@@ -23,6 +27,9 @@ export type TournamentState = {
   readonly currentGame: number;
   readonly players: readonly [Player, Player] | null;
   readonly scores: TournamentScores;
+  readonly board: Board;
+  readonly currentMark: Mark;
+  readonly firstPlayerMark: Mark;
 };
 
 export const initialTournamentScores: TournamentScores = {
@@ -41,4 +48,7 @@ export const initialTournamentState: TournamentState = {
   currentGame: 1,
   players: null,
   scores: initialTournamentScores,
+  board: initializeBoard(),
+  currentMark: MARK.X,
+  firstPlayerMark: MARK.X,
 };

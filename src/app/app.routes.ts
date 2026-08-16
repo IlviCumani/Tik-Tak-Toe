@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 
+import { canAccessGamePageGuard } from './core/guards/tournament-game-guards';
+
 export const routes: Routes = [
   {
     path: '',
@@ -13,6 +15,7 @@ export const routes: Routes = [
   {
     path: 'game',
     loadComponent: () => import('./pages/game-page/game-page').then((m) => m.GamePage),
+    canActivate: [canAccessGamePageGuard],
   },
   {
     path: 'results',

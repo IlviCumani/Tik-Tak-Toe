@@ -6,5 +6,6 @@ export const TournamentPageActions = createActionGroup({
   source: 'Tournament Page',
   events: {
     'Start Tournament': props<StartTournamentInput>(),
+    'Play Cell': props<{ index: number }>(),
   },
 });

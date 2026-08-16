@@ -31,7 +31,16 @@ export class TournamentFacade {
 
   readonly scores = this.store.selectSignal(tournamentFeature.selectScores);
 
+  readonly board = this.store.selectSignal(tournamentFeature.selectBoard);
+
+  readonly currentMark = this.store.selectSignal(tournamentFeature.selectCurrentMark);
+
   startTournament(input: StartTournamentInput) {
     this.store.dispatch(TournamentPageActions.startTournament(input));
+  }
+
+  playCell(index: number) {
+    console.log('[TournamentFacade] playCell', index);
+    this.store.dispatch(TournamentPageActions.playCell({ index }));
   }
 }

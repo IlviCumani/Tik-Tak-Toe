@@ -1,0 +1,13 @@
+<div class="relative mx-auto aspect-square w-full max-w-96 bg-amber-300">
+  <ul
+    class="relative grid h-full w-full grid-cols-3 grid-rows-3"
+    role="grid"
+    aria-label="Tic Tac Toe Board"
+  >
+    @for (cell of board(); track $index; let index = $index) {
+      <li role="gridcell" class="p-1">
+        <app-board-cell [mark]="cell" [index]="index" />
+      </li>
+    }
+  </ul>
+</div>

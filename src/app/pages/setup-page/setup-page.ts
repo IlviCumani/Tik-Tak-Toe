@@ -15,6 +15,7 @@ import {
 } from '../../core/models/tournament.model';
 import { PaperSheet } from '../../shared/paper-sheet/paper-sheet';
 import { TournamentFacade } from '../../core/store/tournament.facade';
+import { oppositeMark } from '../../core/services/game-engine';
 
 type SetupFormModel = {
   player1Name: string;
@@ -48,8 +49,8 @@ export class SetupPage {
   protected readonly computerName = COMPUTER_PLAYER_NAME;
 
   protected readonly setupModel = signal<SetupFormModel>({
-    player1Name: '',
-    player2Name: '',
+    player1Name: 'Oivli Inamuc',
+    player2Name: 'Ilvio Cumani',
     player1Mark: MARK.X,
     bestOfSeries: BEST_OF_FORM.Three,
     requireSeriesWinner: false,
@@ -124,7 +125,7 @@ export class SetupPage {
   });
 
   protected readonly opponentMark = computed(() => {
-    return this.setupModel().player1Mark === MARK.X ? MARK.O : MARK.X;
+    return oppositeMark(this.setupModel().player1Mark);
   });
 
   protected readonly allDifficultiesList = computed(() => {
