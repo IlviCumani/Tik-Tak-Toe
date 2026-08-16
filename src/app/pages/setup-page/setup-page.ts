@@ -14,6 +14,7 @@ import {
   type GameMode,
   BestOfForm,
 } from '../../core/models/tournament.model';
+import { PaperSheet } from '../../shared/paper-sheet/paper-sheet';
 
 type SetupFormModel = {
   player1Name: string;
@@ -27,7 +28,7 @@ type SetupFormModel = {
 
 @Component({
   selector: 'app-setup-page',
-  imports: [FormField],
+  imports: [FormField, PaperSheet],
   templateUrl: './setup-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },

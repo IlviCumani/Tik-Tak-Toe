@@ -1,133 +1,137 @@
 <main class="mx-auto max-w-3xl p-6">
-  <form (submit)="onSubmit($event)" class="mt-7 grid gap-8" novalidate>
-    <fieldset class="">
-      <legend>Match Type</legend>
-      <div role="radiogroup" aria-label="Match Type" class="grid sm:grid-cols-2 gap-1">
-        <label>
-          <input type="radio" [value]="gameModes.Pvp" [formField]="setupForm.gameMode" />
-          <span>Player vs Player</span>
-        </label>
-        <label>
-          <input type="radio" [value]="gameModes.Pve" [formField]="setupForm.gameMode" />
-          <span>Player vs Computer</span>
-        </label>
-      </div>
-    </fieldset>
+  <app-paper-sheet [isPunched]="true" [isFullPage]="true">
+    <form (submit)="onSubmit($event)" class="mt-7 grid gap-8" novalidate>
+      <fieldset class="">
+        <legend>Match Type</legend>
+        <div role="radiogroup" aria-label="Match Type" class="grid sm:grid-cols-2 gap-1">
+          <label>
+            <input type="radio" [value]="gameModes.Pvp" [formField]="setupForm.gameMode" />
+            <span>Player vs Player</span>
+          </label>
+          <label>
+            <input type="radio" [value]="gameModes.Pve" [formField]="setupForm.gameMode" />
+            <span>Player vs Computer</span>
+          </label>
+        </div>
+      </fieldset>
 
-    <fieldset class="grid gap-5">
-      <legend>Names</legend>
-      <div class="grid gap-1">
-        <label for="player1Name">{{ playerOneLabel() }}</label>
-        <input
-          type="text"
-          id="player1Name"
-          placeholder="write your name"
-          autocomplete="nickname"
-          class="scribble-input"
-          [formField]="setupForm.player1Name"
-        />
-        @if (setupForm.player1Name().touched() && setupForm.player1Name().invalid()) {
-          <p class="font-note text-sm text-ink-faint">
-            {{ setupForm.player1Name().errors()?.[0]?.message }}
-          </p>
-        }
-      </div>
-
-      @if (isPlayerVsPlayer()) {
+      <fieldset class="grid gap-5">
+        <legend>Names</legend>
         <div class="grid gap-1">
-          <label for="player2Name">Player 2</label>
+          <label for="player1Name">{{ playerOneLabel() }}</label>
           <input
             type="text"
-            id="player2Name"
-            placeholder="and their name"
+            id="player1Name"
+            placeholder="write your name"
             autocomplete="nickname"
             class="scribble-input"
-            [formField]="setupForm.player2Name"
+            [formField]="setupForm.player1Name"
           />
-          @if (setupForm.player2Name().touched() && setupForm.player2Name().invalid()) {
+          @if (setupForm.player1Name().touched() && setupForm.player1Name().invalid()) {
             <p class="font-note text-sm text-ink-faint">
-              {{ setupForm.player2Name().errors()?.[0]?.message }}
+              {{ setupForm.player1Name().errors()?.[0]?.message }}
             </p>
           }
         </div>
-      } @else {
-        <p class="font-note text-base text-ink-soft">
-          Your opponent is
-          <strong class="highlighted font-hand text-xl text-ink">{{ computerName }}</strong>
-        </p>
-      }
-    </fieldset>
 
-    @if (!isPlayerVsPlayer()) {
+        @if (isPlayerVsPlayer()) {
+          <div class="grid gap-1">
+            <label for="player2Name">Player 2</label>
+            <input
+              type="text"
+              id="player2Name"
+              placeholder="and their name"
+              autocomplete="nickname"
+              class="scribble-input"
+              [formField]="setupForm.player2Name"
+            />
+            @if (setupForm.player2Name().touched() && setupForm.player2Name().invalid()) {
+              <p class="font-note text-sm text-ink-faint">
+                {{ setupForm.player2Name().errors()?.[0]?.message }}
+              </p>
+            }
+          </div>
+        } @else {
+          <p class="font-note text-base text-ink-soft">
+            Your opponent is
+            <strong class="highlighted font-hand text-xl text-ink">{{ computerName }}</strong>
+          </p>
+        }
+      </fieldset>
+
+      @if (!isPlayerVsPlayer()) {
+        <fieldset class="grid gap-2">
+          <legend>How Difficult Should the Computer Be?</legend>
+          <ul role="radiogroup" aria-label="Computer Difficulty" class="grid gap-1">
+            @for (difficulty of allDifficultiesList(); track difficulty.value) {
+              <li>
+                <label>
+                  <input
+                    type="radio"
+                    [value]="difficulty.value"
+                    [formField]="setupForm.computerDifficulty"
+                  />
+                  <span>{{ difficulty.label }}</span>
+                </label>
+              </li>
+            }
+          </ul>
+        </fieldset>
+      }
+
       <fieldset class="grid gap-2">
-        <legend>How Difficult Should the Computer Be?</legend>
-        <ul role="radiogroup" aria-label="Computer Difficulty" class="grid gap-1">
-          @for (difficulty of allDifficultiesList(); track difficulty.value) {
+        <legend>Pick your Mark</legend>
+        <p class="font-note text-sm text-ink-faint">{{ marksHint() }}</p>
+
+        <div role="radiogroup" aria-label="Your Mark" class="mt-1 grid gap-1 sm:grid-cols-2">
+          <label>
+            <input type="radio" [value]="marks.X" [formField]="setupForm.player1Mark" />
+            <span>{{ marks.X }}</span>
+            <span>{{ markChoiceLabel(marks.X) }}</span>
+          </label>
+          <label>
+            <input type="radio" [value]="marks.O" [formField]="setupForm.player1Mark" />
+            <span>{{ marks.O }}</span>
+            <span>{{ markChoiceLabel(marks.O) }}</span>
+          </label>
+        </div>
+
+        <p class="mt-1 font-note text-base text-ink-soft" aria-live="polite">
+          {{ opponentLabel() }} takes
+          <strong class="font-hand text-xl text-ink">{{ opponentMark() }}</strong>
+        </p>
+      </fieldset>
+
+      <fieldset class="grid gap-2">
+        <legend>How many games?</legend>
+        <ul role="radiogroup" aria-label="Best of Series" class="grid gap-1 sm:grid-cols-3">
+          @for (bestOf of allBestOfSeriesList(); track bestOf) {
             <li>
               <label>
-                <input
-                  type="radio"
-                  [value]="difficulty.value"
-                  [formField]="setupForm.computerDifficulty"
-                />
-                <span>{{ difficulty.label }}</span>
+                <input type="radio" [value]="bestOf" [formField]="setupForm.bestOfSeries" />
+                <span>Best of {{ bestOf }}</span>
               </label>
             </li>
           }
         </ul>
       </fieldset>
-    }
 
-    <fieldset class="grid gap-2">
-      <legend>Pick your Mark</legend>
-      <p class="font-note text-sm text-ink-faint">{{ marksHint() }}</p>
-
-      <div role="radiogroup" aria-label="Your Mark" class="mt-1 grid gap-1 sm:grid-cols-2">
+      <fieldset class="grid gap-2">
+        <legend>House Rules</legend>
         <label>
-          <input type="radio" [value]="marks.X" [formField]="setupForm.player1Mark" />
-          <span>{{ marks.X }}</span>
-          <span>{{ markChoiceLabel(marks.X) }}</span>
+          <input type="checkbox" [formField]="setupForm.requireSeriesWinner" />
+          <span>There has to be a winner</span>
         </label>
-        <label>
-          <input type="radio" [value]="marks.O" [formField]="setupForm.player1Mark" />
-          <span>{{ marks.O }}</span>
-          <span>{{ markChoiceLabel(marks.O) }}</span>
-        </label>
-      </div>
+      </fieldset>
 
-      <p class="mt-1 font-note text-base text-ink-soft" aria-live="polite">
-        {{ opponentLabel() }} takes
-        <strong class="font-hand text-xl text-ink">{{ opponentMark() }}</strong>
-      </p>
-    </fieldset>
-
-    <fieldset class="grid gap-2">
-      <legend>How many games?</legend>
-      <ul role="radiogroup" aria-label="Best of Series" class="grid gap-1 sm:grid-cols-3">
-        @for (bestOf of allBestOfSeriesList(); track bestOf) {
-          <li>
-            <label>
-              <input type="radio" [value]="bestOf" [formField]="setupForm.bestOfSeries" />
-              <span>Best of {{ bestOf }}</span>
-            </label>
-          </li>
+      <div class="flex justify-center gap-4">
+        <button type="submit" class="bg-blue-500" [disabled]="setupForm().invalid()">
+          Start Game
+        </button>
+        @if (setupForm().invalid()) {
+          <p class="font-note text-sm text-ink-faint">Fill in the names first</p>
         }
-      </ul>
-    </fieldset>
-
-    <fieldset class="grid gap-2">
-      <legend>House Rules</legend>
-      <label>
-        <input type="checkbox" [formField]="setupForm.requireSeriesWinner" />
-        <span>There has to be a winner</span>
-      </label>
-    </fieldset>
-
-    <div class="flex justify-center gap-4">
-      <button type="submit" class="bg-blue-500">Start Game</button>
-      @if (setupForm().invalid()) {
-        <p class="font-note text-sm text-ink-faint">Fill in the names first</p>
-      }
-    </div>
-  </form>
+      </div>
+    </form>
+  </app-paper-sheet>
 </main>

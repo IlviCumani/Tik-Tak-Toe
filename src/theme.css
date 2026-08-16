@@ -120,4 +120,6 @@
 
   --font-hand: var(--hand-face);
   --font-note: var(--note-face);
+
+  --spacing-square: 1.625rem;
 }
