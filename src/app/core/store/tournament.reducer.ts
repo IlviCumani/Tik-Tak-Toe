@@ -1,9 +1,16 @@
 import { createReducer, on } from '@ngrx/store';
 
 import { initialTournamentScores, initialTournamentState } from './tournament.state';
-import { TournamentPageActions } from './tournament.actions';
+import { TournamentApiActions, TournamentPageActions } from './tournament.actions';
 import { MARK, ROUND_STATUS, TOURNAMENT_PHASE } from '../models/tournament.model';
-import { createPlayers, initializeBoard, placeMark, oppositeMark } from '../services/game-engine';
+import {
+  createPlayers,
+  initializeBoard,
+  placeMark,
+  oppositeMark,
+  getGameResult,
+  applyGameResultToScores,
+} from '../services/game-engine';
 
 export const tournamentReducer = createReducer(
   initialTournamentState,
@@ -23,6 +30,8 @@ export const tournamentReducer = createReducer(
       firstPlayerMark,
       currentMark: firstPlayerMark,
       players,
+      winningLine: null,
+      lastResult: null,
       scores: initialTournamentScores,
       board: initializeBoard(),
     };
@@ -37,22 +46,51 @@ export const tournamentReducer = createReducer(
       return state;
     }
 
-    console.log('[TournamentReducer] after first if check', index);
-
     const updatedBoard = placeMark(state.board, index, state.currentMark);
-
-    console.log('[TournamentReducer] after placeMark', updatedBoard);
 
     if (updatedBoard === null) {
       return state;
     }
 
-    console.log('[TournamentReducer] after second if check', updatedBoard);
+    const result = getGameResult(updatedBoard);
+
+    if (result?.result === null) {
+      return {
+        ...state,
+        board: updatedBoard,
+        currentMark: oppositeMark(state.currentMark),
+      };
+    }
+
+    if (state.players === null) {
+      return state;
+    }
 
     return {
       ...state,
       board: updatedBoard,
-      currentMark: oppositeMark(state.currentMark),
+      roundStatus: ROUND_STATUS.Finished,
+      lastResult: result!.result,
+      winningLine: result!.winningLine,
+      scores: applyGameResultToScores(state.scores, result!.result, state.players),
+    };
+  }),
+  on(TournamentApiActions.nextGameStarted, (state, { firstPlayerMark }) => {
+    return {
+      ...state,
+      roundStatus: ROUND_STATUS.InProgress,
+      currentGame: state.currentGame + 1,
+      board: initializeBoard(),
+      winningLine: null,
+      lastResult: null,
+      firstPlayerMark,
+      currentMark: firstPlayerMark,
+    };
+  }),
+  on(TournamentApiActions.tournamentCompleted, (state) => {
+    return {
+      ...state,
+      phase: TOURNAMENT_PHASE.Result,
     };
   }),
 );

@@ -7,6 +7,9 @@ import {
   Board,
   Mark,
   BoardCell,
+  GameResult,
+  WINNING_LINES,
+  TournamentScores,
 } from '../models/tournament.model';
 
 export const createPlayers = (input: StartTournamentInput): readonly [Player, Player] => {
@@ -59,4 +62,109 @@ function toBoard(cells: BoardCell[]): Board {
 
 export function oppositeMark(mark: Mark): Mark {
   return mark === MARK.X ? MARK.O : MARK.X;
+}
+
+export function getGameResult(board: Board): {
+  result: GameResult | null;
+  winningLine: readonly [number, number, number] | null;
+} {
+  const winningLine = getWinningLine(board);
+
+  if (winningLine !== null) {
+    const winningMark = board[winningLine[0]] as GameResult;
+    return { result: winningMark, winningLine };
+  }
+
+  if (isBoardFull(board)) {
+    return { result: 'draw', winningLine: null };
+  }
+
+  return { result: null, winningLine: null };
+}
+
+export function getWinningLine(board: Board): readonly [number, number, number] | null {
+  for (const line of WINNING_LINES) {
+    const [a, b, c] = line;
+
+    const mark = board[a];
+    if (mark !== null && mark === board[b] && mark === board[c]) {
+      return line;
+    }
+  }
+  return null;
+}
+
+export function isBoardFull(board: Board): boolean {
+  return board.every((cell) => cell !== null);
+}
+
+export function applyGameResultToScores(
+  scores: TournamentScores,
+  result: GameResult,
+  players: readonly [Player, Player],
+): TournamentScores {
+  if (result === 'draw') {
+    return {
+      ...scores,
+      draws: scores.draws + 1,
+    };
+  }
+
+  const winner = players.find((player) => player.mark === result);
+
+  if (winner?.id === 'player1') {
+    return {
+      ...scores,
+      player1Wins: scores.player1Wins + 1,
+    };
+  }
+
+  return {
+    ...scores,
+    player2Wins: scores.player2Wins + 1,
+  };
+}
+
+function gamesPlayed(scores: TournamentScores): number {
+  return scores.player1Wins + scores.player2Wins + scores.draws;
+}
+
+export function isSeriesWinnerLocked(scores: TournamentScores, bestOf: number): boolean {
+  const winsNeeded = Math.floor(bestOf / 2) + 1;
+
+  if (scores.player1Wins >= winsNeeded || scores.player2Wins >= winsNeeded) {
+    return true;
+  }
+
+  const remainingGames = Math.max(0, bestOf - gamesPlayed(scores));
+
+  if (scores.player1Wins > scores.player2Wins + remainingGames) {
+    return true;
+  }
+
+  if (scores.player2Wins > scores.player1Wins + remainingGames) {
+    return true;
+  }
+
+  return false;
+}
+
+export function shouldCompleteTournament(
+  scores: TournamentScores,
+  bestOf: number,
+  requireSeriesWinner: boolean,
+): boolean {
+  if (isSeriesWinnerLocked(scores, bestOf)) {
+    return true;
+  }
+
+  if (gamesPlayed(scores) < bestOf) {
+    return false;
+  }
+
+  if (!requireSeriesWinner) {
+    return true;
+  }
+
+  return scores.player1Wins !== scores.player2Wins;
 }

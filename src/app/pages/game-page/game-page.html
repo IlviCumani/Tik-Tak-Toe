@@ -1,5 +1,12 @@
 <main class="mx-auto w-full max-w-3xl p-6">
   <app-paper-sheet [isFullPage]="true" [isPunched]="true">
-    <app-board [board]="board()" />
+    <div>
+      <app-board [board]="board()" />
+    </div>
+    <div class="mt-7 flex min-h-12 items-center justify-center">
+      @if (isRoundFinished()) {
+        <button (click)="onContinue()">{{ continueLabel() }}</button>
+      }
+    </div>
   </app-paper-sheet>
 </main>

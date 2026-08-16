@@ -8,6 +8,7 @@ import {
   type RoundStatus,
   type Board,
   type Mark,
+  type GameResult,
   TOURNAMENT_PHASE,
   BEST_OF,
   GAME_MODE,
@@ -30,6 +31,8 @@ export type TournamentState = {
   readonly board: Board;
   readonly currentMark: Mark;
   readonly firstPlayerMark: Mark;
+  readonly winningLine: readonly [number, number, number] | null;
+  readonly lastResult: GameResult | null;
 };
 
 export const initialTournamentScores: TournamentScores = {
@@ -51,4 +54,6 @@ export const initialTournamentState: TournamentState = {
   board: initializeBoard(),
   currentMark: MARK.X,
   firstPlayerMark: MARK.X,
+  winningLine: null,
+  lastResult: null,
 };

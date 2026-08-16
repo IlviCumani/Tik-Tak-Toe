@@ -101,3 +101,5 @@ export const WINNING_LINES = [
   [0, 4, 8],
   [2, 4, 6],
 ] as const;
+
+export type GameResult = Mark | 'draw';

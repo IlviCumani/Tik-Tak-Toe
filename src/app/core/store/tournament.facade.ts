@@ -35,6 +35,8 @@ export class TournamentFacade {
 
   readonly currentMark = this.store.selectSignal(tournamentFeature.selectCurrentMark);
 
+  readonly isFinalGame = this.store.selectSignal(tournamentFeature.selectIsFinalGame);
+
   startTournament(input: StartTournamentInput) {
     this.store.dispatch(TournamentPageActions.startTournament(input));
   }
@@ -42,5 +44,9 @@ export class TournamentFacade {
   playCell(index: number) {
     console.log('[TournamentFacade] playCell', index);
     this.store.dispatch(TournamentPageActions.playCell({ index }));
+  }
+
+  advanceAfterRound() {
+    this.store.dispatch(TournamentPageActions.advanceAfterRound());
   }
 }
