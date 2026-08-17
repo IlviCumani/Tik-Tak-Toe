@@ -1,0 +1,44 @@
+<label
+  class="group relative flex cursor-pointer items-center gap-3 rounded-sm px-2 py-1.5 transition-colors duration-150 hover:bg-highlighter/40 has-focus-visible:outline-2 has-focus-visible:outline-dashed has-focus-visible:outline-offset-2 has-focus-visible:outline-ink has-disabled:cursor-not-allowed has-disabled:opacity-50"
+>
+  <ng-content />
+
+  <span class="relative mt-0.5 block size-6 shrink-0 text-pencil" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      class="absolute inset-0 h-full w-full overflow-visible"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path [attr.d]="outline()" stroke-width="1.6" stroke-opacity="0.75" />
+    </svg>
+
+    <svg
+      viewBox="0 0 24 24"
+      class="absolute inset-0 h-full w-full scale-75 overflow-visible text-mark-x opacity-0 transition duration-200 group-has-checked:scale-100 group-has-checked:opacity-100"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      @for (stroke of tick(); track $index) {
+        <path [attr.d]="stroke" stroke-width="2.4" stroke-opacity="0.9" />
+      }
+    </svg>
+  </span>
+
+  <ng-content select="[visual]" />
+
+  <span class="grid gap-0.5">
+    <span
+      class="font-hand text-xl leading-tight font-bold text-ink transition-colors group-has-checked:text-mark-x"
+    >
+      {{ label() }}
+    </span>
+    @if (description() !== '') {
+      <span class="font-note text-sm leading-snug text-ink-soft">{{ description() }}</span>
+    }
+  </span>
+</label>

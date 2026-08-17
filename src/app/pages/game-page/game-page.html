@@ -17,7 +17,9 @@
     </div>
     <div class="mt-7 flex min-h-12 items-center justify-center">
       @if (isRoundFinished()) {
-        <button (click)="onContinue()">{{ continueLabel() }}</button>
+        <app-button variant="filled" [isLarge]="true" [seed]="163" (click)="onContinue()">{{
+          continueLabel()
+        }}</app-button>
       }
     </div>
   </app-paper-sheet>

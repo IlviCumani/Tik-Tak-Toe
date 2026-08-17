@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { Router } from '@angular/router';
 import { FormField, form, required, submit, validate } from '@angular/forms/signals';
+import { Router } from '@angular/router';
+
 import {
   BEST_OF,
   BEST_OF_FORM,
@@ -13,9 +14,15 @@ import {
   type GameMode,
   BestOfForm,
 } from '../../core/models/tournament.model';
-import { PaperSheet } from '../../shared/paper-sheet/paper-sheet';
+
 import { TournamentFacade } from '../../core/store/tournament.facade';
+
+import { PaperSheet } from '../../shared/paper-sheet/paper-sheet';
+import { PageHeading } from '../../shared/page-heading/page-heading';
 import { oppositeMark } from '../../core/services/game-engine';
+import { SketchOption } from '../../shared/sketch-option/sketch-option';
+import { SketchField } from '../../shared/sketch-field/sketch-field';
+import { Button } from "../../shared/button/button";
 
 type SetupFormModel = {
   player1Name: string;
@@ -29,7 +36,7 @@ type SetupFormModel = {
 
 @Component({
   selector: 'app-setup-page',
-  imports: [FormField, PaperSheet],
+  imports: [FormField, PaperSheet, PageHeading, SketchOption, SketchField, Button],
   templateUrl: './setup-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
@@ -49,8 +56,8 @@ export class SetupPage {
   protected readonly computerName = COMPUTER_PLAYER_NAME;
 
   protected readonly setupModel = signal<SetupFormModel>({
-    player1Name: 'Oivli Inamuc',
-    player2Name: 'Ilvio Cumani',
+    player1Name: '',
+    player2Name: '',
     player1Mark: MARK.X,
     bestOfSeries: BEST_OF_FORM.Three,
     requireSeriesWinner: false,

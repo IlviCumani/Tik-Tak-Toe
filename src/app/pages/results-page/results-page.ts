@@ -5,10 +5,12 @@ import { ScoreBoardComponent } from '../../shared/score-board/score-board';
 import { TournamentFacade } from '../../core/store/tournament.facade';
 import { Player, TournamentScores } from '../../core/models/tournament.model';
 import { Router } from '@angular/router';
+import { PageHeading } from '../../shared/page-heading/page-heading';
+import { Button } from "../../shared/button/button";
 
 @Component({
   selector: 'app-results-page',
-  imports: [PaperSheet, ScoreBoardComponent, I18nPluralPipe],
+  imports: [PaperSheet, ScoreBoardComponent, I18nPluralPipe, PageHeading, Button],
   templateUrl: './results-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

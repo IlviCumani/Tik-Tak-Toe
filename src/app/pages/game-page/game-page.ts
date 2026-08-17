@@ -5,9 +5,10 @@ import { BoardComponent } from '../../shared/board/board';
 import { MARK, ROUND_STATUS, type Mark } from '../../core/models/tournament.model';
 import { findPlayerByMark } from '../../core/services/game-engine';
 import { ScoreBoardComponent } from '../../shared/score-board/score-board';
+import { Button } from '../../shared/button/button';
 @Component({
   selector: 'app-game-page',
-  imports: [PaperSheet, BoardComponent, ScoreBoardComponent],
+  imports: [PaperSheet, BoardComponent, ScoreBoardComponent, Button],
   templateUrl: './game-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

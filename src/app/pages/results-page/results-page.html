@@ -1,5 +1,7 @@
 <main class="mx-auto w-full max-w-3xl p-6">
   <app-paper-sheet [isFullPage]="true" [isPunched]="true">
+    <app-page-heading title="Final score" subtitle="End of the series" [seed]="17" />
+
     <div>
       <app-score-board />
     </div>
@@ -26,7 +28,9 @@
     </section>
 
     <div class="mt-8">
-      <button (click)="onPlayAgain()" class="bg-blue-500">New page, new series</button>
+      <app-button variant="filled" [isLarge]="true" [seed]="173" (click)="onPlayAgain()"
+        >New page, new series</app-button
+      >
     </div>
   </app-paper-sheet>
 </main>

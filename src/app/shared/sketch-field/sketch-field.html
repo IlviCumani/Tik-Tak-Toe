@@ -1,0 +1,15 @@
+<div class="grid gap-1">
+  <label class="note-label" [attr.for]="fieldId()">
+    {{ label() }}
+  </label>
+
+  <ng-content />
+
+  @if (showErrors()) {
+    <ul class="mt-0.5 grid gap-0.5" aria-label="polite">
+      @for (error of errors(); track $index) {
+        <li class="font-hand lext-lg text-danger">✗ {{ error.message }}</li>
+      }
+    </ul>
+  }
+</div>
