@@ -93,4 +93,5 @@ export const tournamentReducer = createReducer(
       phase: TOURNAMENT_PHASE.Result,
     };
   }),
+  on(TournamentPageActions.resetTournament, () => initialTournamentState),
 );

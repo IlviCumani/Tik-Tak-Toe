@@ -10,13 +10,6 @@ import { TournamentFacade } from '../../core/store/tournament.facade';
 })
 export class ScoreBoardComponent {
   private readonly tournamentFacade = inject(TournamentFacade);
-  // readonly playerOne = input<Player | null>(null);
-
-  // readonly playerTwo = input<Player | null>(null);
-
-  // readonly scores = input.required<TournamentScores>();
-
-  // readonly progressLabel = input.required<string>();
 
   readonly activeMark = input<Mark | null>(null);
 
@@ -30,9 +23,6 @@ export class ScoreBoardComponent {
 
   protected readonly marks = MARK;
 
-  /**
-   * True when this soul presently bears the mark of the turning hour.
-   */
   protected isActive(player: Player | null): boolean {
     return player !== null && player.mark === this.activeMark();
   }

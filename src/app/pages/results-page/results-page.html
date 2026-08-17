@@ -1,1 +1,32 @@
-<p>results-page works!</p>
+<main class="mx-auto w-full max-w-3xl p-6">
+  <app-paper-sheet [isFullPage]="true" [isPunched]="true">
+    <div>
+      <app-score-board />
+    </div>
+
+    <section class="mt-6" aria-label="Series Summary">
+      <h2 class="note-label">In the end</h2>
+
+      <ul
+        class="mt-2 grid list-disc gap-1.5 pl-5 font-note text-base text-ink-soft marker:text-mark-o"
+      >
+        <li>{{ playerOne()?.name }} won {{ scores().player1Wins | i18nPlural: gamesPluralMap }}</li>
+        <li>{{ playerTwo()?.name }} won {{ scores().player2Wins | i18nPlural: gamesPluralMap }}</li>
+        <li>
+          {{ scores().draws | i18nPlural: drawsPluralMap }}
+        </li>
+        <li>
+          {{
+            requireSeriesWinner()
+              ? 'Deciders were on — the series had to produce a winner'
+              : 'A drawn series was allowed'
+          }}
+        </li>
+      </ul>
+    </section>
+
+    <div class="mt-8">
+      <button (click)="onPlayAgain()" class="bg-blue-500">New page, new series</button>
+    </div>
+  </app-paper-sheet>
+</main>

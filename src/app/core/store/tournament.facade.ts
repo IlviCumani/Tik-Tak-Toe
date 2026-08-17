@@ -59,4 +59,8 @@ export class TournamentFacade {
   advanceAfterRound() {
     this.store.dispatch(TournamentPageActions.advanceAfterRound());
   }
+
+  resetTournament(): void {
+    this.store.dispatch(TournamentPageActions.resetTournament());
+  }
 }

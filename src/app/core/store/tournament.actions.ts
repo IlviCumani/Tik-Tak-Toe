@@ -8,6 +8,7 @@ export const TournamentPageActions = createActionGroup({
     'Start Tournament': props<StartTournamentInput>(),
     'Play Cell': props<{ index: number }>(),
     'Advance After Round': emptyProps(),
+    'Reset Tournament': emptyProps(),
   },
 });
 
