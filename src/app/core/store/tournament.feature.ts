@@ -10,6 +10,7 @@ export const tournamentFeature = createFeature({
     selectScores,
     selectBestOf,
     selectRequireSeriesWinner,
+    selectCurrentGame,
     selectPlayers,
     selectCurrentMark,
   }) => {
@@ -30,9 +31,31 @@ export const tournamentFeature = createFeature({
       },
     );
 
+    const selectGameProgressLabel = createSelector(
+      selectCurrentGame,
+      selectBestOf,
+      (currentGame, bestOf): string => {
+        if (currentGame > bestOf) {
+          return `Tiebreaker game ${currentGame - bestOf}`;
+        }
+        return `Game ${currentGame} of ${bestOf}`;
+      },
+    );
+
+    const selectPlayerOne = createSelector(selectPlayers, (players): Player | null => {
+      return players?.[0] ?? null;
+    });
+
+    const selectPlayerTwo = createSelector(selectPlayers, (players): Player | null => {
+      return players?.[1] ?? null;
+    });
+
     return {
       selectIsFinalGame,
       selectCurrentPlayer,
+      selectGameProgressLabel,
+      selectPlayerOne,
+      selectPlayerTwo,
     };
   },
 });

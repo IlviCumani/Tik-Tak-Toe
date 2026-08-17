@@ -41,6 +41,12 @@ export class TournamentFacade {
 
   readonly currentPlayer = this.store.selectSignal(tournamentFeature.selectCurrentPlayer);
 
+  readonly gameProgressLabel = this.store.selectSignal(tournamentFeature.selectGameProgressLabel);
+
+  readonly playerOne = this.store.selectSignal(tournamentFeature.selectPlayerOne);
+
+  readonly playerTwo = this.store.selectSignal(tournamentFeature.selectPlayerTwo);
+
   startTournament(input: StartTournamentInput) {
     this.store.dispatch(TournamentPageActions.startTournament(input));
   }

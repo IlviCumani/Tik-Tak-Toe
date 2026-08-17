@@ -63,6 +63,10 @@ export class GamePage {
     return this.tournamentFacade.isFinalGame() ? 'See the results' : 'Next Round';
   });
 
+  protected readonly turnMark = computed((): Mark | null => {
+    return this.isRoundFinished() ? null : this.tournamentFacade.currentMark();
+  });
+
   onContinue(): void {
     this.tournamentFacade.advanceAfterRound();
   }

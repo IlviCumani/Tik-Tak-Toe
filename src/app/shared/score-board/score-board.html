@@ -1,0 +1,46 @@
+<section aria-label="Tournament Score Board">
+  <p class="font-note text-sm tracking-[0.14em] text-ink-faint uppercase">{{ progressLabel() }}</p>
+
+  <dl class="mt-3 grid grid-cols-[1fr_auto_1fr] items-start gap-3 sm:gap-5">
+    <div class="grid gap-1.5">
+      <dt class="flex items-center gap-2">
+        <span>{{ playerOne()?.mark }}</span>
+        <span class="grid min-w-0">
+          <span
+            class="truncate font-hand text-xl loading-tight font-bold text-ink"
+            [class.underline]="isActive(playerOne())"
+          >
+            {{ playerOne()?.name || 'Player 1' }}
+          </span>
+        </span>
+      </dt>
+      <dd class="font-hand text-xl loading-tight font-bold text-ink">
+        {{ scores().player1Wins }}
+      </dd>
+    </div>
+
+    <div class="grid justify-items-center gap-1.5 px-1 text-ink-soft">
+      <dt class="font-note text-sm text-ink-faint">Draws</dt>
+      <dd>
+        {{ scores().draws }}
+      </dd>
+    </div>
+
+    <div class="grid gap-1.5 justify-items-end">
+      <dt class="flex items-center gap-2">
+        <span>{{ playerTwo()?.mark }}</span>
+        <span class="grid min-w-0">
+          <span
+            class="truncate font-hand text-xl loading-tight font-bold text-ink"
+            [class.underline]="isActive(playerTwo())"
+          >
+            {{ playerTwo()?.name || 'Player 2' }}
+          </span>
+        </span>
+      </dt>
+      <dd class="font-hand text-xl loading-tight font-bold text-ink">
+        {{ scores().player2Wins }}
+      </dd>
+    </div>
+  </dl>
+</section>
