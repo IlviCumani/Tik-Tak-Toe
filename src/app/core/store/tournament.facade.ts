@@ -37,6 +37,10 @@ export class TournamentFacade {
 
   readonly isFinalGame = this.store.selectSignal(tournamentFeature.selectIsFinalGame);
 
+  readonly lastResult = this.store.selectSignal(tournamentFeature.selectLastResult);
+
+  readonly currentPlayer = this.store.selectSignal(tournamentFeature.selectCurrentPlayer);
+
   startTournament(input: StartTournamentInput) {
     this.store.dispatch(TournamentPageActions.startTournament(input));
   }

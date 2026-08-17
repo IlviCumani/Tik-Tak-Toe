@@ -168,3 +168,14 @@ export function shouldCompleteTournament(
 
   return scores.player1Wins !== scores.player2Wins;
 }
+
+export function findPlayerByMark(
+  players: readonly [Player, Player] | null,
+  mark: Mark,
+): Player | null {
+  if (players === null) {
+    return null;
+  }
+
+  return players.find((player) => player.mark === mark) ?? null;
+}

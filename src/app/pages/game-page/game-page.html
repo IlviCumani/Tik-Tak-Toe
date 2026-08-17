@@ -1,6 +1,18 @@
 <main class="mx-auto w-full max-w-3xl p-6">
   <app-paper-sheet [isFullPage]="true" [isPunched]="true">
-    <div>
+    <app-score-board />
+
+    <p
+      class="mt-5 min-h-9 text-center font-hand text-3xl leading-tight font-bold"
+      [class.text-ink]="resultMark() === null"
+      [class.text-mark-x]="resultMark() === marks.X"
+      [class.text-mark-o]="resultMark() === marks.O"
+      aria-live="polite"
+    >
+      {{ statusMessage() }}
+    </p>
+
+    <div class="mt-3">
       <app-board [board]="board()" />
     </div>
     <div class="mt-7 flex min-h-12 items-center justify-center">
