@@ -50,6 +50,10 @@ export class GamePage {
       return winner === null ? 'Game over.' : `${winner.name} takes it!`;
     }
 
+    if (this.tournamentFacade.isComputerTurn()) {
+      return 'Thinking...';
+    }
+
     const currentPlayer = this.tournamentFacade.currentPlayer();
 
     if (currentPlayer === null) {

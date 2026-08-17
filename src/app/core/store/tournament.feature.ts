@@ -1,7 +1,7 @@
 import { createFeature, createSelector } from '@ngrx/store';
 import { tournamentReducer } from './tournament.reducer';
 import { findPlayerByMark, shouldCompleteTournament } from '../services/game-engine';
-import { Player } from '../models/tournament.model';
+import { GAME_MODE, Player, ROUND_STATUS, TOURNAMENT_PHASE } from '../models/tournament.model';
 
 export const tournamentFeature = createFeature({
   name: 'tournament',
@@ -13,6 +13,9 @@ export const tournamentFeature = createFeature({
     selectCurrentGame,
     selectPlayers,
     selectCurrentMark,
+    selectGameMode,
+    selectRoundStatus,
+    selectPhase,
   }) => {
     const selectIsFinalGame = createSelector(
       selectScores,
@@ -50,12 +53,47 @@ export const tournamentFeature = createFeature({
       return players?.[1] ?? null;
     });
 
+    const selectIsComputerTurn = createSelector(
+      selectGameMode,
+      selectPlayers,
+      selectCurrentMark,
+      selectRoundStatus,
+      selectPhase,
+      (gameMode, players, currentMark, roundStatus, phase): boolean => {
+        if (
+          gameMode !== GAME_MODE.Pve ||
+          players === null ||
+          phase !== TOURNAMENT_PHASE.Playing ||
+          roundStatus !== ROUND_STATUS.InProgress
+        ) {
+          return false;
+        }
+
+        return currentMark === players?.[1]?.mark;
+      },
+    );
+
+    const selectCanPlay = createSelector(
+      selectPhase,
+      selectRoundStatus,
+      selectIsComputerTurn,
+      (phase, roundStatus, isComputerTurn): boolean => {
+        return (
+          phase === TOURNAMENT_PHASE.Playing &&
+          roundStatus === ROUND_STATUS.InProgress &&
+          !isComputerTurn
+        );
+      },
+    );
+
     return {
       selectIsFinalGame,
       selectCurrentPlayer,
       selectGameProgressLabel,
       selectPlayerOne,
       selectPlayerTwo,
+      selectCanPlay,
+      selectIsComputerTurn,
     };
   },
 });

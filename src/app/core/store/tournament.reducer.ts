@@ -2,7 +2,7 @@ import { createReducer, on } from '@ngrx/store';
 
 import { initialTournamentScores, initialTournamentState } from './tournament.state';
 import { TournamentApiActions, TournamentPageActions } from './tournament.actions';
-import { MARK, ROUND_STATUS, TOURNAMENT_PHASE } from '../models/tournament.model';
+import { GAME_MODE, MARK, ROUND_STATUS, TOURNAMENT_PHASE } from '../models/tournament.model';
 import {
   createPlayers,
   initializeBoard,
@@ -36,13 +36,27 @@ export const tournamentReducer = createReducer(
       board: initializeBoard(),
     };
   }),
-  on(TournamentPageActions.playCell, (state, { index }) => {
+  on(TournamentPageActions.playCell, (state, { index, source }) => {
     console.log('[TournamentReducer] before first if check', {
       phase: state.phase,
       roundStatus: state.roundStatus,
       index,
     });
     if (state.phase !== TOURNAMENT_PHASE.Playing || state.roundStatus !== ROUND_STATUS.InProgress) {
+      return state;
+    }
+
+    const computerMark = state.players?.[1]?.mark;
+    const isComputerTurn =
+      state.gameMode === GAME_MODE.Pve &&
+      computerMark !== null &&
+      state.currentMark === computerMark;
+
+    if (isComputerTurn && source !== 'computer') {
+      return state;
+    }
+
+    if (!isComputerTurn && source === 'computer') {
       return state;
     }
 

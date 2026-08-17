@@ -2,11 +2,12 @@ import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { TournamentApiActions, TournamentPageActions } from './tournament.actions';
-import { filter, withLatestFrom, map, tap } from 'rxjs';
+import { filter, withLatestFrom, map, tap, delay } from 'rxjs';
 import { tournamentFeature } from './tournament.feature';
-import { ROUND_STATUS } from '../models/tournament.model';
+import { GAME_MODE, ROUND_STATUS, TOURNAMENT_PHASE } from '../models/tournament.model';
 import { oppositeMark, shouldCompleteTournament } from '../services/game-engine';
 import { Router } from '@angular/router';
+import { chooseComputerMove } from '../services/computer-ai';
 
 @Injectable({
   providedIn: 'root',
@@ -48,4 +49,34 @@ export class TournamentEffects {
     },
     { dispatch: false },
   );
+
+  readonly computerMove$ = createEffect(() => {
+    return this.actions$.pipe(
+      ofType(
+        TournamentPageActions.startTournament,
+        TournamentPageActions.playCell,
+        TournamentApiActions.nextGameStarted,
+      ),
+      delay(350),
+      withLatestFrom(this.store.select(tournamentFeature.selectTournamentState)),
+      filter(([, state]) => {
+        if (
+          state.gameMode !== GAME_MODE.Pve ||
+          state.players === null ||
+          state.phase !== TOURNAMENT_PHASE.Playing ||
+          state.roundStatus !== ROUND_STATUS.InProgress
+        ) {
+          return false;
+        }
+
+        return state.currentMark === state.players?.[1]?.mark;
+      }),
+      map(([, state]) => {
+        const computerMark = state.players![1].mark;
+        const index = chooseComputerMove(state.board, computerMark, state.computerDifficulty);
+
+        return TournamentPageActions.playCell({ index, source: 'computer' });
+      }),
+    );
+  });
 }

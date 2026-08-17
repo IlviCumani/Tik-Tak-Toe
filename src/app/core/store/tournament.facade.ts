@@ -47,13 +47,17 @@ export class TournamentFacade {
 
   readonly playerTwo = this.store.selectSignal(tournamentFeature.selectPlayerTwo);
 
+  readonly isComputerTurn = this.store.selectSignal(tournamentFeature.selectIsComputerTurn);
+
+  readonly canPlay = this.store.selectSignal(tournamentFeature.selectCanPlay);
+
   startTournament(input: StartTournamentInput) {
     this.store.dispatch(TournamentPageActions.startTournament(input));
   }
 
   playCell(index: number) {
     console.log('[TournamentFacade] playCell', index);
-    this.store.dispatch(TournamentPageActions.playCell({ index }));
+    this.store.dispatch(TournamentPageActions.playCell({ index, source: 'human' }));
   }
 
   advanceAfterRound() {
