@@ -24,13 +24,11 @@ export class GamePage {
   });
 
   protected readonly resultMark = computed((): Mark | null => {
-    if (this.isRoundFinished()) {
+    if (!this.isRoundFinished()) {
       return null;
     }
 
     const result = this.tournamentFacade.lastResult();
-
-    console.log('[GamePage] result', result);
 
     return result === 'draw' || result === null ? null : result;
   });
@@ -66,6 +64,14 @@ export class GamePage {
 
   protected readonly continueLabel = computed(() => {
     return this.tournamentFacade.isFinalGame() ? 'See the results' : 'Next Round';
+  });
+
+  protected readonly previewMark = computed((): Mark | null => {
+    if (!this.tournamentFacade.canPlay() || this.tournamentFacade.isComputerTurn()) {
+      return null;
+    }
+
+    return this.tournamentFacade.currentMark();
   });
 
   protected readonly turnMark = computed((): Mark | null => {

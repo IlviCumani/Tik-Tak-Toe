@@ -51,6 +51,8 @@ export class TournamentFacade {
 
   readonly canPlay = this.store.selectSignal(tournamentFeature.selectCanPlay);
 
+  readonly winningLine = this.store.selectSignal(tournamentFeature.selectWinningLine);
+
   startTournament(input: StartTournamentInput) {
     this.store.dispatch(TournamentPageActions.startTournament(input));
   }

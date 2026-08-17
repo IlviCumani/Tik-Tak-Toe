@@ -13,8 +13,9 @@
     </p>
 
     <div class="mt-3">
-      <app-board [board]="board()" />
+      <app-board [board]="board()" [previewMark]="previewMark()" />
     </div>
+
     <div class="mt-7 flex min-h-12 items-center justify-center">
       @if (isRoundFinished()) {
         <app-button variant="filled" [isLarge]="true" [seed]="163" (click)="onContinue()">{{

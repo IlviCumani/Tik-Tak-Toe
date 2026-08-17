@@ -1,46 +1,96 @@
-<section aria-label="Tournament Score Board">
-  <p class="font-note text-sm tracking-[0.14em] text-ink-faint uppercase">{{ progressLabel() }}</p>
+<app-sketch-box>
+  <section aria-label="Tournament Score Board">
+    <p class="font-note text-sm tracking-[0.14em] text-ink-faint uppercase">
+      {{ progressLabel() }}
+    </p>
 
-  <dl class="mt-3 grid grid-cols-[1fr_auto_1fr] items-start gap-3 sm:gap-5">
-    <div class="grid gap-1.5">
-      <dt class="flex items-center gap-2">
-        <span>{{ playerOne()?.mark }}</span>
-        <span class="grid min-w-0">
-          <span
-            class="truncate font-hand text-xl loading-tight font-bold text-ink"
-            [class.underline]="isActive(playerOne())"
-          >
-            {{ playerOne()?.name || 'Player 1' }}
+    <dl class="mt-3 grid grid-cols-[1fr_auto_1fr] items-start gap-3 sm:gap-5">
+      <div class="grid gap-1.5">
+        <dt class="flex items-center gap-2">
+          <app-pencil-mark
+            class="size-6 shrink-0"
+            [class.text-mark-x]="playerOne()?.mark === marks.X"
+            [class.text-mark-o]="playerOne()?.mark === marks.O"
+            [mark]="playerOne()?.mark ?? marks.X"
+            [seed]="3"
+            [animate]="false"
+          />
+          <span class="grid min-w-0">
+            <span class="truncate font-hand text-xl loading-tight font-bold text-ink">
+              {{ playerOne()?.name || 'Player 1' }}
+            </span>
+            @if (isActive(playerOne())) {
+              <svg
+                class="chalky h-2 w-full overflow-visible text-mark-o"
+                viewBox="0 0 120 10"
+                preserveAspectRatio="none"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path
+                  class="animate-draw [animation-duration:300ms]"
+                  [attr.d]="turnUnderline()"
+                  stroke-width="2"
+                  stroke-opacity="0.8"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+            }
           </span>
-        </span>
-      </dt>
-      <dd class="font-hand text-xl loading-tight font-bold text-ink">
-        {{ scores().player1Wins }}
-      </dd>
-    </div>
+        </dt>
+        <dd class="font-hand text-xl loading-tight font-bold text-ink">
+          {{ scores().player1Wins }}
+        </dd>
+      </div>
 
-    <div class="grid justify-items-center gap-1.5 px-1 text-ink-soft">
-      <dt class="font-note text-sm text-ink-faint">Draws</dt>
-      <dd>
-        {{ scores().draws }}
-      </dd>
-    </div>
+      <div class="grid justify-items-center gap-1.5 px-1 text-ink-soft">
+        <dt class="font-note text-sm text-ink-faint">Draws</dt>
+        <dd>
+          {{ scores().draws }}
+        </dd>
+      </div>
 
-    <div class="grid gap-1.5 justify-items-end">
-      <dt class="flex items-center gap-2">
-        <span>{{ playerTwo()?.mark }}</span>
-        <span class="grid min-w-0">
-          <span
-            class="truncate font-hand text-xl loading-tight font-bold text-ink"
-            [class.underline]="isActive(playerTwo())"
-          >
-            {{ playerTwo()?.name || 'Player 2' }}
+      <div class="grid gap-1.5 justify-items-end">
+        <dt class="flex items-center gap-2">
+          <span class="grid min-w-0 justify-items-end">
+            <span class="truncate font-hand text-xl loading-tight font-bold text-ink">
+              {{ playerTwo()?.name || 'Player 2' }}
+            </span>
+            @if (isActive(playerTwo())) {
+              <svg
+                class="chalky h-2 w-full overflow-visible text-mark-o"
+                viewBox="0 0 120 10"
+                preserveAspectRatio="none"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path
+                  class="animate-draw [animation-duration:300ms]"
+                  [attr.d]="turnUnderline()"
+                  stroke-width="2"
+                  stroke-opacity="0.8"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+            }
           </span>
-        </span>
-      </dt>
-      <dd class="font-hand text-xl loading-tight font-bold text-ink">
-        {{ scores().player2Wins }}
-      </dd>
-    </div>
-  </dl>
-</section>
+          <app-pencil-mark
+            class="size-6 shrink-0"
+            [class.text-mark-x]="playerTwo()?.mark === marks.X"
+            [class.text-mark-o]="playerTwo()?.mark === marks.O"
+            [mark]="playerTwo()?.mark ?? marks.X"
+            [seed]="3"
+            [animate]="false"
+          />
+        </dt>
+        <dd class="font-hand text-xl loading-tight font-bold text-ink">
+          {{ scores().player2Wins }}
+        </dd>
+      </div>
+    </dl>
+  </section>
+</app-sketch-box>

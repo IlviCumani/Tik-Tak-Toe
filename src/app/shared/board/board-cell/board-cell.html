@@ -1,7 +1,30 @@
 <button
   type="button"
-  class="relative flex w-full h-full justify-center items-center bg-green-500 rounded-md"
+  class="group relative flex h-full w-full items-center justify-center rounded-md transition-colors duration-150"
+  [class.cursor-pointer]="!disabled()"
+  [class.cursor-default]="disabled()"
+  [class.focus-visible:bg-highlighter]="isPlayable()"
+  [disabled]="disabled()"
+  [attr.aria-label]="`Cell ${index() + 1}`"
   (click)="onClick(index())"
 >
-  {{ mark() }}
+  @if (mark() !== null) {
+    <app-pencil-mark
+      class="relative h-[64%] w-[64%]"
+      [class.text-mark-x]="mark() === marks.X"
+      [class.text-mark-o]="mark() === marks.O"
+      [mark]="mark()!"
+      [seed]="index() + 1"
+    />
+  } @else if (isPlayable() && previewMark() !== null) {
+    <app-pencil-mark
+      class="pointer-events-none h-[64%] w-[64%] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+      [class.text-mark-x]="previewMark() === marks.X"
+      [class.text-mark-o]="previewMark() === marks.O"
+      [mark]="previewMark()!"
+      [seed]="index() + 41"
+      [animate]="false"
+      [ghost]="true"
+    />
+  }
 </button>

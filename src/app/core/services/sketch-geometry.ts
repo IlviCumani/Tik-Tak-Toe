@@ -182,6 +182,16 @@ export function handEllipse(
   return smoothPath(points);
 }
 
+export function handCross(size: number, inset: number, seed: number): readonly [string, string] {
+  const near = inset;
+  const far = size - inset;
+
+  return [
+    handLine({ x: near, y: near }, { x: far, y: far }, { seed, wobble: 2.1 }),
+    handLine({ x: far, y: near }, { x: near, y: far }, { seed: seed + 977, wobble: 2.1 }),
+  ];
+}
+
 export function handCheck(size: number, seed: number): readonly [string, string] {
   return [
     handLine(
@@ -227,4 +237,11 @@ export function handHatch(
   }
 
   return strokes;
+}
+
+export function handStrike(from: Point, to: Point, seed: number): readonly [string, string] {
+  return [
+    handLine(from, to, { seed, wobble: 6 }),
+    handLine(from, to, { seed: seed + 313, wobble: 8 }),
+  ];
 }

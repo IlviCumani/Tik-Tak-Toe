@@ -1,0 +1,20 @@
+<svg
+  class="chalky pointer-events-none absolute inset-0 h-full w-full text-pencil"
+  viewBox="0 0 100 100"
+  preserveAspectRatio="none"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <path
+    [attr.d]="outline()"
+    stroke-width="1.6"
+    stroke-opacity="0.55"
+    vector-effect="non-scaling-stroke"
+  />
+</svg>
+
+<div class="relative px-4 py-4">
+  <ng-content />
+</div>

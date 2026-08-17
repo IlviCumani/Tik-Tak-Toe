@@ -1,12 +1,16 @@
 import { Component, ChangeDetectionStrategy, input, inject, computed } from '@angular/core';
-import { MARK, Mark, Player, TournamentScores } from '../../core/models/tournament.model';
+import { MARK, Mark, Player } from '../../core/models/tournament.model';
 import { TournamentFacade } from '../../core/store/tournament.facade';
+import { SketchBox } from './sketch-box/sketch-box';
+import { PencilMark } from '../board/pencil-mark/pencil-mark';
+import { headingUnderline } from '../../core/services/sketch-geometry';
 
 @Component({
   selector: 'app-score-board',
   templateUrl: './score-board.html',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SketchBox, PencilMark],
 })
 export class ScoreBoardComponent {
   private readonly tournamentFacade = inject(TournamentFacade);
@@ -22,6 +26,8 @@ export class ScoreBoardComponent {
   protected readonly playerTwo = computed(() => this.tournamentFacade.playerTwo());
 
   protected readonly marks = MARK;
+
+  protected readonly turnUnderline = computed((): string => headingUnderline(120, 33));
 
   protected isActive(player: Player | null): boolean {
     return player !== null && player.mark === this.activeMark();

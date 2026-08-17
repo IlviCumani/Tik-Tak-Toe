@@ -104,6 +104,13 @@
               [value]="marks.X"
               [formField]="setupForm.player1Mark"
             />
+            <app-pencil-mark
+              visual
+              class="size-10 shrink-0 text-mark-x"
+              [mark]="marks.X"
+              [seed]="4"
+              [animate]="false"
+            />
           </app-sketch-option>
 
           <app-sketch-option [label]="markChoiceLabel(marks.O)" [seed]="96">
@@ -112,6 +119,13 @@
               class="sr-only"
               [value]="marks.O"
               [formField]="setupForm.player1Mark"
+            />
+            <app-pencil-mark
+              visual
+              class="size-10 shrink-0 text-mark-o"
+              [mark]="marks.O"
+              [seed]="6"
+              [animate]="false"
             />
           </app-sketch-option>
         </div>
@@ -127,7 +141,7 @@
         <ul role="radiogroup" aria-label="Best of Series" class="grid gap-1 sm:grid-cols-3">
           @for (bestOf of allBestOfSeriesList(); track bestOf) {
             <li>
-              <app-sketch-option [label]="bestOf" [seed]="101">
+              <app-sketch-option [label]="`Best of ${bestOf}`" [seed]="101">
                 <input
                   type="radio"
                   class="sr-only"

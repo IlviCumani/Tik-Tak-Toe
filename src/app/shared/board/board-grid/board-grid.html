@@ -1,0 +1,19 @@
+<svg
+  class="chalky h-full w-full overflow-visible text-pencil"
+  viewBox="0 0 300 300"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  @for (line of lines(); track $index) {
+    <path
+      class="[animation-duration:360ms]"
+      [attr.d]="line.d"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-opacity="0.7"
+      [class.animate-draw]="animate()"
+      [style.animation-delay.ms]="line.delay"
+    />
+  }
+</svg>

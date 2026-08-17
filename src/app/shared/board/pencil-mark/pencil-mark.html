@@ -1,0 +1,22 @@
+<svg
+  viewBox="0 0 100 100"
+  class="chalky h-full w-full overflow-visible"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  @for (stroke of strokes(); track $index) {
+    <path
+      [attr.d]="stroke.d"
+      [attr.stroke-width]="stroke.width"
+      [attr.stroke-opacity]="stroke.opacity"
+      [attr.pathLength]="animate() ? 1 : null"
+      [attr.stroke-dasharray]="animate() ? 1 : null"
+      [class.animate-draw]="animate()"
+      [style.animation-delay.ms]="stroke.delay"
+      [style.animation-duration.ms]="stroke.duration"
+    />
+  }
+</svg>

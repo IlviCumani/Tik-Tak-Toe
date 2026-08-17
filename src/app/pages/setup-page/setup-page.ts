@@ -22,7 +22,8 @@ import { PageHeading } from '../../shared/page-heading/page-heading';
 import { oppositeMark } from '../../core/services/game-engine';
 import { SketchOption } from '../../shared/sketch-option/sketch-option';
 import { SketchField } from '../../shared/sketch-field/sketch-field';
-import { Button } from "../../shared/button/button";
+import { Button } from '../../shared/button/button';
+import { PencilMark } from '../../shared/board/pencil-mark/pencil-mark';
 
 type SetupFormModel = {
   player1Name: string;
@@ -36,7 +37,7 @@ type SetupFormModel = {
 
 @Component({
   selector: 'app-setup-page',
-  imports: [FormField, PaperSheet, PageHeading, SketchOption, SketchField, Button],
+  imports: [FormField, PaperSheet, PageHeading, SketchOption, SketchField, Button, PencilMark],
   templateUrl: './setup-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
@@ -56,8 +57,8 @@ export class SetupPage {
   protected readonly computerName = COMPUTER_PLAYER_NAME;
 
   protected readonly setupModel = signal<SetupFormModel>({
-    player1Name: '',
-    player2Name: '',
+    player1Name: '123',
+    player2Name: '456',
     player1Mark: MARK.X,
     bestOfSeries: BEST_OF_FORM.Three,
     requireSeriesWinner: false,

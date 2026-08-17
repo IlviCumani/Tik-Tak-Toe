@@ -1,4 +1,6 @@
-<div class="relative mx-auto aspect-square w-full max-w-96 bg-amber-300">
+<div class="relative mx-auto aspect-square w-full max-w-92">
+  <app-board-grid />
+
   <ul
     class="relative grid h-full w-full grid-cols-3 grid-rows-3"
     role="grid"
@@ -10,4 +12,21 @@
       </li>
     }
   </ul>
+
+  @if (strike() !== null) {
+    <svg
+      class="chalky pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+      [class.text-mark-x]="winningMark() === marks.X"
+      [class.text-mark-o]="winningMark() === marks.O"
+      viewBox="0 0 300 300"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      @for (stroke of strike()!; track $index) {
+        <path [attr.d]="stroke" stroke-width="4" stroke-opacity="0.5" />
+      }
+    </svg>
+  }
 </div>
