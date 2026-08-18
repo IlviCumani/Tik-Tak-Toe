@@ -4,13 +4,14 @@ import { TournamentFacade } from '../../core/store/tournament.facade';
 import { SketchBox } from './sketch-box/sketch-box';
 import { PencilMark } from '../board/pencil-mark/pencil-mark';
 import { headingUnderline } from '../../core/services/sketch-geometry';
+import { TallyMarks } from './tally-marks/tally-marks';
 
 @Component({
   selector: 'app-score-board',
   templateUrl: './score-board.html',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SketchBox, PencilMark],
+  imports: [SketchBox, PencilMark, TallyMarks],
 })
 export class ScoreBoardComponent {
   private readonly tournamentFacade = inject(TournamentFacade);

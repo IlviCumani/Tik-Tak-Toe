@@ -1,0 +1,29 @@
+@if (count() === 0) {
+  <p class="font-hand text-3xl leading-none text-ink-faint" [attr.aria-label]="label()">-</p>
+} @else if (tooManyToDraw()) {
+  <p class="font-hand text-3xl leading-none font-bold text-ink" [attr.aria-label]="label()">
+    {{ count() }}
+  </p>
+} @else {
+  <svg
+    class="chalky h-8 overflow-visible"
+    [attr.viewBox]="'0 0 ' + width() + ' ' + height"
+    [attr.width]="width()"
+    [attr.height]="height"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    role="img"
+    [attr.aria-label]="label()"
+  >
+    @for (stroke of strokes(); track $index) {
+      <path
+        [attr.d]="stroke.d"
+        stroke-width="3"
+        stroke-opacity="0.9"
+        class="animate-draw"
+        [style.animation-delay.ms]="stroke.delay"
+      />
+    }
+  </svg>
+}

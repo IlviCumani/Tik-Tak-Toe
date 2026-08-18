@@ -8,7 +8,7 @@
   >
     @for (cell of board(); track $index; let index = $index) {
       <li role="gridcell" class="p-1">
-        <app-board-cell [mark]="cell" [index]="index" />
+        <app-board-cell [mark]="cell" [index]="index" [previewMark]="previewMark()" />
       </li>
     }
   </ul>

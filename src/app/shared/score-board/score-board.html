@@ -41,14 +41,14 @@
           </span>
         </dt>
         <dd class="font-hand text-xl loading-tight font-bold text-ink">
-          {{ scores().player1Wins }}
+          <app-tally-marks [count]="scores().player1Wins" label="Player 1 Wins" />
         </dd>
       </div>
 
       <div class="grid justify-items-center gap-1.5 px-1 text-ink-soft">
         <dt class="font-note text-sm text-ink-faint">Draws</dt>
         <dd>
-          {{ scores().draws }}
+          <app-tally-marks [count]="scores().draws" label="Draws" />
         </dd>
       </div>
 
@@ -88,7 +88,7 @@
           />
         </dt>
         <dd class="font-hand text-xl loading-tight font-bold text-ink">
-          {{ scores().player2Wins }}
+          <app-tally-marks [count]="scores().player2Wins" label="Player 2 Wins" />
         </dd>
       </div>
     </dl>

@@ -8,6 +8,7 @@ import { PencilMark } from '../pencil-mark/pencil-mark';
   templateUrl: './board-cell.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PencilMark],
+  host: { class: 'block h-full w-full' },
 })
 export class BoardCellComponent {
   readonly tournamentFacade = inject(TournamentFacade);
