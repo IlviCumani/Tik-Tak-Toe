@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { handEllipse, handRect, handCheck } from '../../core/services/sketch-geometry';
 
 export const SKETCH_OPTION_SHAPE = {
@@ -11,6 +11,7 @@ export type SketchOptionShape = (typeof SKETCH_OPTION_SHAPE)[keyof typeof SKETCH
 @Component({
   selector: 'app-sketch-option',
   imports: [],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './sketch-option.html',
 })
 export class SketchOption {

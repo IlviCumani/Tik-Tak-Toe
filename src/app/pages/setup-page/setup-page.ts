@@ -57,8 +57,8 @@ export class SetupPage {
   protected readonly computerName = COMPUTER_PLAYER_NAME;
 
   protected readonly setupModel = signal<SetupFormModel>({
-    player1Name: '123',
-    player2Name: '456',
+    player1Name: '',
+    player2Name: '',
     player1Mark: MARK.X,
     bestOfSeries: BEST_OF_FORM.Three,
     requireSeriesWinner: false,

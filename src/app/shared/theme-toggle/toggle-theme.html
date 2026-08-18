@@ -1,0 +1,31 @@
+<button
+  type="button"
+  class="group flex size-11 cursor-pointer items-center justify-center rounded-full text-ink transition-transform duration-200 hover:-rotate-12 hover:text-mark-o motion-reduce:hover:rotate-0"
+  [attr.aria-label]="theme.toggleLabel()"
+  [attr.aria-pressed]="theme.isChalkboard()"
+  [attr.title]="theme.toggleLabel()"
+  (click)="onToggle()"
+>
+  <svg
+    viewBox="0 0 32 32"
+    class="chalky size-7 overflow-visible"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    @if (theme.isChalkboard()) {
+      <path
+        d="M 21.5 5.2 A 11.4 11.4 0 1 0 26.6 20.4 A 9 9 0 0 1 21.5 5.2 Z"
+        stroke-width="2"
+        stroke-opacity="0.9"
+      />
+      <path [attr.d]="sparkle()" stroke-width="1.6" stroke-opacity="0.65" />
+    } @else {
+      <path [attr.d]="sun()" stroke-width="2" stroke-opacity="0.9" />
+      @for (ray of rays(); track $index) {
+        <path [attr.d]="ray" stroke-width="1.8" stroke-opacity="0.75" />
+      }
+    }
+  </svg>
+</button>

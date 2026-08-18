@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type SketchFieldError = {
   readonly message?: string | undefined;
@@ -8,6 +8,7 @@ export type SketchFieldError = {
   selector: 'app-sketch-field',
   imports: [],
   templateUrl: './sketch-field.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SketchField {
   readonly label = input.required<string>();

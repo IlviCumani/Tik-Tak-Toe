@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { handRect, handHatch } from '../../core/services/sketch-geometry';
 
 export const BUTTON_VARIANT = {
@@ -13,6 +13,7 @@ export type ButtonVariant = (typeof BUTTON_VARIANT)[keyof typeof BUTTON_VARIANT]
   selector: 'app-button',
   imports: [],
   templateUrl: './button.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Button {
   readonly type = input<HTMLButtonElement['type']>('button');
