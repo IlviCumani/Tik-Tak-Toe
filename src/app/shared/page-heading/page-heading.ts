@@ -14,6 +14,8 @@ export class PageHeading {
 
   readonly seed = input<number>(9);
 
+  readonly hideLine = input<boolean>(false);
+
   protected readonly underline = computed((): string => {
     return headingUnderline(220, this.seed());
   });

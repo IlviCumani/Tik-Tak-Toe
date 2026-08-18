@@ -20,17 +20,9 @@ export class BoardComponent {
 
   readonly board = input.required<Board>();
 
-  // readonly winningLine = input<readonly [number, number, number] | null>(null);
-
   readonly previewMark = input<Mark | null>(null);
 
-  // readonly isInteractionDisabled = input<boolean>(false);
-
   protected readonly marks = MARK;
-
-  // protected readonly winningLine = computed((): readonly [number, number, number] | null => {
-  //   return this.tournamentFacade.winningLine();
-  // })
 
   protected readonly winningMark = computed((): BoardCell => {
     const line = this.tournamentFacade.winningLine();

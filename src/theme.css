@@ -124,6 +124,8 @@
   --spacing-square: 1.625rem;
 
   --animate-draw: draw-stroke 320ms cubic-bezier(0.35, 0, 0.25, 1) both;
+  --animate-scribble-in: scribble-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-reveal-down: reveal-down 520ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
 }
 
 @keyframes draw-stroke {
@@ -133,5 +135,27 @@
 
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scribble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotate(-1.2deg) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes reveal-down {
+  from {
+    grid-template-rows: 0fr;
+  }
+
+  to {
+    grid-template-rows: 1fr;
   }
 }

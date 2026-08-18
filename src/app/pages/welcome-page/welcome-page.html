@@ -1,1 +1,72 @@
-<p>welcome-page works!</p>
+<main class="mx-auto w-full max-w-3xl px-4 pt-6 pb-16">
+  <app-paper-sheet>
+    <div class="grid items-center gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-16">
+      <div>
+        <app-page-heading
+          [hideLine]="true"
+          title="Tic Tac Toe"
+          subtitle="Back of the classroom · period 4"
+          [seed]="12"
+        />
+
+        <p class="mt-4 max-w-sm font-note text-lg leading-relaxed text-ink-soft">
+          Two marks, one squared page, and a series that runs until somebody is clearly winning.
+          Play a friend across the desk, or take on the
+          <span class="highlighted">computer</span>.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <app-button variant="filled" [isLarge]="true" [seed]="14" (click)="onStart()">
+            Start playing
+          </app-button>
+
+          <app-button variant="plain" (click)="onHowItWorks()"> How it works </app-button>
+        </div>
+      </div>
+
+      <div
+        class="animate-scribble-in relative mx-auto aspect-square w-52 shrink-0 motion-reduce:animate-none sm:w-56"
+        aria-hidden="true"
+      >
+        <app-board-grid [seed]="640" [strokeWidth]="5" [delay]="200" />
+
+        <div class="relative grid h-full w-full grid-cols-3 grid-rows-3">
+          @for (cell of previewCells; track $index; let index = $index) {
+            <div class="flex items-center justify-center p-1.5">
+              @if (cell !== null) {
+                <app-pencil-mark
+                  class="h-full w-full"
+                  [class.text-mark-x]="cell === marks.X"
+                  [class.text-mark-o]="cell === marks.O"
+                  [mark]="cell"
+                  [seed]="index + 5"
+                  [delay]="900 + index * 220"
+                />
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    @if (showHowItWorks()) {
+      <div class="grid grid-rows-[1fr] animate-reveal-down motion-reduce:animate-none">
+        <div class="min-h-0 overflow-hidden">
+          <aside class="mt-8 border-t border-dashed border-pencil-soft pt-5">
+            <h2 class="font-hand text-2xl font-bold text-ink">How it works</h2>
+            <ol
+              class="mt-2 grid list-decimal gap-1.5 pl-5 font-note text-base leading-relaxed text-ink-soft marker:font-hand marker:text-lg marker-text-mark-o"
+            >
+              <li>Write both names down, pick who takes X, and choose best of 1, 3 or 5.</li>
+              <li>Take turns. Three in a row wins the round; a full page is a draw.</li>
+              <li>
+                Wins are tallied in the corner. Ask for a decider and tied series keep going until
+                somebody leads.
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    }
+  </app-paper-sheet>
+</main>
