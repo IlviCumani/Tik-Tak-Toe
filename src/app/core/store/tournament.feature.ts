@@ -86,6 +86,18 @@ export const tournamentFeature = createFeature({
       },
     );
 
+    const selectTournamentWinner = createSelector(selectScores, selectPhase, (scores, phase) => {
+      if (phase !== TOURNAMENT_PHASE.Result) {
+        return null;
+      }
+
+      if (scores.player1Wins === scores.player2Wins) {
+        return 'draw';
+      }
+
+      return scores.player1Wins > scores.player2Wins ? 'player1' : 'player2';
+    });
+
     return {
       selectIsFinalGame,
       selectCurrentPlayer,
@@ -94,6 +106,7 @@ export const tournamentFeature = createFeature({
       selectPlayerTwo,
       selectCanPlay,
       selectIsComputerTurn,
+      selectTournamentWinner,
     };
   },
 });

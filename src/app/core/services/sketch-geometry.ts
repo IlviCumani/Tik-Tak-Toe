@@ -245,3 +245,24 @@ export function handStrike(from: Point, to: Point, seed: number): readonly [stri
     handLine(from, to, { seed: seed + 313, wobble: 8 }),
   ];
 }
+
+export function handStar(center: Point, radius: number, seed: number): string {
+  const random = createSeededRandom(seed);
+  const points: Point[] = [];
+  const innerRadius = radius * 0.42;
+
+  for (let index = 0; index < 10; index += 1) {
+    const angle = -Math.PI / 2 + (index * Math.PI) / 5;
+    const distance = (index % 2 === 0 ? radius : innerRadius) + (random() * 2 - 1) * radius * 0.06;
+
+    points.push({
+      x: center.x + Math.cos(angle) * distance,
+      y: center.y + Math.sin(angle) * distance,
+    });
+  }
+
+  const [first, ...rest] = points;
+  const body = rest.map((point) => `L ${round(point.x)} ${round(point.y)}`).join(' ');
+
+  return `M ${round(first.x)} ${round(first.y)} ${body} Z`;
+}

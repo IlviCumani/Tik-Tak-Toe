@@ -2,7 +2,21 @@
   <app-paper-sheet [isFullPage]="true" [isPunched]="true">
     <app-page-heading title="Final score" subtitle="End of the series" [seed]="17" />
 
-    <div>
+    <div class="mt-6 flex items-center gap-5">
+      @if (hasWinner()) {
+        <app-star
+          class="size-24 shrink-0 text-mark-o sm:size-28"
+          [label]="winnerMessage()"
+          [seed]="29"
+        />
+      }
+
+      <p class="font-hand text-3xl leading-tight font-bold text-ink sm:text-4xl" aria-live="polite">
+        {{ winnerMessage() }}
+      </p>
+    </div>
+
+    <div class="mt-7">
       <app-score-board />
     </div>
 
@@ -17,6 +31,7 @@
         <li>
           {{ scores().draws | i18nPlural: drawsPluralMap }}
         </li>
+        <li>Played as best of {{ bestOf() }}</li>
         <li>
           {{
             requireSeriesWinner()
@@ -24,6 +39,9 @@
               : 'A drawn series was allowed'
           }}
         </li>
+        @if (isPveMode()) {
+          <li>Computer set to {{ computerDifficulty() }}</li>
+        }
       </ul>
     </section>
 

@@ -1,0 +1,21 @@
+<div>
+  <svg
+    viewBox="0 0 100 100"
+    class="chalky h-full w-full overflow-visible"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    role="img"
+    [attr.aria-label]="label()"
+  >
+    <path [attr.d]="ring()" stroke-width="2" stroke-opacity="0.35" />
+    <path
+      [attr.d]="star()"
+      stroke-width="4"
+      stroke-opacity="0.9"
+      fill="currentColor"
+      fill-opacity="0.16"
+    />
+  </svg>
+</div>
