@@ -8,8 +8,13 @@ import {
   Mark,
   BoardCell,
   GameResult,
+  GameMode,
+  TournamentPhase,
+  RoundStatus,
   WINNING_LINES,
   TournamentScores,
+  TOURNAMENT_PHASE,
+  ROUND_STATUS,
 } from '../models/tournament.model';
 
 export const createPlayers = (input: StartTournamentInput): readonly [Player, Player] => {
@@ -178,4 +183,29 @@ export function findPlayerByMark(
   }
 
   return players.find((player) => player.mark === mark) ?? null;
+}
+
+/**
+ * Adjudges whether the current turn belongeth to the machine opponent.
+ * Returneth true only when the contest is Player-versus-Engine,
+ * the tournament yet endureth in active play, and the mark
+ * of the current turn aligneth with that of the computer.
+ */
+export function isComputerTurn(
+  gameMode: GameMode,
+  players: readonly [Player, Player] | null,
+  currentMark: Mark,
+  phase: TournamentPhase,
+  roundStatus: RoundStatus,
+): boolean {
+  if (
+    gameMode !== GAME_MODE.Pve ||
+    players === null ||
+    phase !== TOURNAMENT_PHASE.Playing ||
+    roundStatus !== ROUND_STATUS.InProgress
+  ) {
+    return false;
+  }
+
+  return currentMark === players[1].mark;
 }

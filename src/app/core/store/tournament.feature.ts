@@ -1,7 +1,11 @@
 import { createFeature, createSelector } from '@ngrx/store';
 import { tournamentReducer } from './tournament.reducer';
-import { findPlayerByMark, shouldCompleteTournament } from '../services/game-engine';
-import { GAME_MODE, Player, ROUND_STATUS, TOURNAMENT_PHASE } from '../models/tournament.model';
+import {
+  findPlayerByMark,
+  isComputerTurn,
+  shouldCompleteTournament,
+} from '../services/game-engine';
+import { Player, TOURNAMENT_PHASE, ROUND_STATUS } from '../models/tournament.model';
 
 export const tournamentFeature = createFeature({
   name: 'tournament',
@@ -57,19 +61,10 @@ export const tournamentFeature = createFeature({
       selectGameMode,
       selectPlayers,
       selectCurrentMark,
-      selectRoundStatus,
       selectPhase,
-      (gameMode, players, currentMark, roundStatus, phase): boolean => {
-        if (
-          gameMode !== GAME_MODE.Pve ||
-          players === null ||
-          phase !== TOURNAMENT_PHASE.Playing ||
-          roundStatus !== ROUND_STATUS.InProgress
-        ) {
-          return false;
-        }
-
-        return currentMark === players?.[1]?.mark;
+      selectRoundStatus,
+      (gameMode, players, currentMark, phase, roundStatus): boolean => {
+        return isComputerTurn(gameMode, players, currentMark, phase, roundStatus);
       },
     );
 

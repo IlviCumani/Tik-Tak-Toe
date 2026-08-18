@@ -2,7 +2,7 @@ import { createReducer, on } from '@ngrx/store';
 
 import { initialTournamentScores, initialTournamentState } from './tournament.state';
 import { TournamentApiActions, TournamentPageActions } from './tournament.actions';
-import { GAME_MODE, MARK, ROUND_STATUS, TOURNAMENT_PHASE } from '../models/tournament.model';
+import { MARK, ROUND_STATUS, TOURNAMENT_PHASE } from '../models/tournament.model';
 import {
   createPlayers,
   initializeBoard,
@@ -10,6 +10,7 @@ import {
   oppositeMark,
   getGameResult,
   applyGameResultToScores,
+  isComputerTurn,
 } from '../services/game-engine';
 
 export const tournamentReducer = createReducer(
@@ -37,26 +38,23 @@ export const tournamentReducer = createReducer(
     };
   }),
   on(TournamentPageActions.playCell, (state, { index, source }) => {
-    console.log('[TournamentReducer] before first if check', {
-      phase: state.phase,
-      roundStatus: state.roundStatus,
-      index,
-    });
     if (state.phase !== TOURNAMENT_PHASE.Playing || state.roundStatus !== ROUND_STATUS.InProgress) {
       return state;
     }
 
-    const computerMark = state.players?.[1]?.mark;
-    const isComputerTurn =
-      state.gameMode === GAME_MODE.Pve &&
-      computerMark !== null &&
-      state.currentMark === computerMark;
+    const computersTurn = isComputerTurn(
+      state.gameMode,
+      state.players,
+      state.currentMark,
+      state.phase,
+      state.roundStatus,
+    );
 
-    if (isComputerTurn && source !== 'computer') {
+    if (computersTurn && source !== 'computer') {
       return state;
     }
 
-    if (!isComputerTurn && source === 'computer') {
+    if (!computersTurn && source === 'computer') {
       return state;
     }
 
